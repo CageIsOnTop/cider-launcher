@@ -1,0 +1,573 @@
+/* Cider's look: a floating bar and one sheet of glass over a slow dark gradient.
+ * Every theme mixes its own background and accent into the gradient. */
+:root {
+  --sky-1: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  --sky-2: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  --glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  --glass: color-mix(in srgb, var(--surface) 46%, transparent);
+  --edge: color-mix(in srgb, var(--border-strong) 48%, transparent);
+  --play: var(--accent);
+  --tin: #a9bab7;
+  --inset: 16px;
+  --air: 14px;
+  --gutter: 22px;
+  --side: clamp(236px, 27vw, 340px);
+}
+:root[data-theme='cider'] {
+  --sky-1: #1a1246;
+  --sky-2: #16204f;
+  --glow: #825cff80;
+  --play: linear-gradient(100deg, #a98bff, #7fb0ff);
+  --play-end: #7fb0ff;
+}
+
+.app-frame {
+  gap: var(--air);
+  padding: var(--air) var(--inset) 0;
+  background:
+    radial-gradient(330px 230px at 64% 0, var(--glow), transparent),
+    linear-gradient(140deg, var(--sky-1), var(--bg) 45%, var(--sky-2));
+}
+
+/* ------------------------------------------------------------------- bar */
+.bar,
+.glass {
+  border: 1px solid var(--edge);
+  background: var(--glass);
+}
+.bar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding-inline: 14px 16px;
+  border-radius: 32px;
+}
+.bar .grow {
+  flex: 1;
+  align-self: stretch;
+}
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  margin-inline-end: 12px;
+  direction: ltr;
+}
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+}
+.brand b {
+  font: 850 23px/1 Archivo, system-ui, sans-serif;
+  font-stretch: 114%;
+  letter-spacing: -0.01em;
+}
+.nav {
+  display: flex;
+  gap: 2px;
+}
+.nv {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 21px;
+  background: none;
+  color: var(--fg-muted);
+  cursor: pointer;
+  font: 650 16px/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+.nv svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.nv:hover {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg);
+}
+.nv[aria-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--fg);
+}
+.badge {
+  min-width: 22px;
+  padding: 4px 6px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: 800 14px/1 var(--font-sans);
+  text-align: center;
+}
+#bar-search {
+  flex: 0 1 200px;
+  min-width: 0;
+}
+#bar-search:empty {
+  display: none;
+}
+#bar-search .search-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+#bar-search .input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding-inline: 38px 30px;
+  border: 0;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+#bar-search .input::placeholder {
+  color: var(--fg-muted);
+  opacity: 1;
+}
+#bar-search .search-icon {
+  inset-inline-start: 14px;
+  pointer-events: none;
+}
+.bar .rail-update-btn {
+  flex: none;
+  width: auto;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  color: var(--fg-muted);
+  cursor: pointer;
+  font: 600 15px/1 var(--font-sans);
+}
+.bar .rail-update-btn:hover {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg);
+}
+.bar .rail-update-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.bar .rail-update-btn.has-update {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.bar .win-controls {
+  position: static;
+  display: flex;
+  flex: none;
+  height: 40px;
+}
+.bar .win-btn {
+  width: 36px;
+  height: 40px;
+  border-radius: 20px;
+  color: var(--fg-muted);
+}
+
+/* ----------------------------------------------------------------- glass */
+.glass {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 26px;
+}
+.glass .tabs {
+  gap: 0 12px;
+  height: 54px;
+  border-bottom: 1px solid var(--edge);
+}
+.glass .tab-track {
+  flex: 1;
+  gap: clamp(16px, 2.9vw, 44px);
+}
+.glass .tabs .grow {
+  display: none;
+}
+.tabs .pf {
+  height: 38px;
+  border-radius: 19px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  font-size: 15px;
+}
+.tab {
+  font-size: 16px;
+}
+.tab[aria-selected='true'] {
+  font-weight: 750;
+}
+#settings-profile-bar:popover-open {
+  top: 143px;
+}
+#canvas:not([data-screen='Settings']) .canvas-inner {
+  padding-top: 24px;
+}
+
+/* Rows on the left; what the chosen row does on the right, behind a line. */
+#canvas .settings-scroll {
+  container-type: size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 0 26px;
+  padding: 14px 0 20px 10px;
+  padding-inline: 10px 0;
+  mask-image: none;
+}
+#canvas .settings-layout {
+  display: contents;
+}
+#canvas .settings-scroll > :not(.settings-layout),
+#settings-content {
+  grid-column: 1;
+  min-width: 0;
+}
+#breadcrumb,
+#canvas .settings-note,
+.verdict {
+  margin-inline: 14px;
+}
+#canvas .settings-note {
+  margin-block: 6px 12px;
+}
+.settings-shell .inspector {
+  grid-column: 2;
+  grid-row: 1 / span 30;
+  /* Stay in view while the rows scroll, as tall as what shows of them. The
+     34px are the scroller's own padding. */
+  align-self: start;
+  position: sticky;
+  top: -14px;
+  box-sizing: border-box;
+  height: calc(100cqh + 34px);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  padding-inline: 24px;
+  margin-block: -14px -20px;
+  border-inline-start: 1px solid var(--edge);
+}
+.settings-shell .inspector::before {
+  display: none;
+}
+
+/* -------------------------------------------- bigger type, bigger targets */
+.verdict h1,
+.page-head h1,
+#breadcrumb strong,
+#canvas #runtime-section > .card-head:first-child .card-title {
+  font-size: 28px;
+  line-height: 34px;
+}
+/* The presets are one row, like every other setting. */
+#graphics-top:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 14px;
+  margin-bottom: 4px;
+  padding: 6px 14px 10px;
+}
+#graphics-top .verdict {
+  grid-column: 1 / -1;
+  order: 1;
+  margin: 0;
+}
+#graphics-top .verdict h1 {
+  color: var(--fg-muted);
+  font: 500 15px/1.4 var(--font-sans);
+  letter-spacing: 0;
+}
+.preset-label {
+  margin: 0;
+  color: var(--fg);
+  font: 550 17px/1.3 var(--font-sans);
+}
+.looks {
+  flex-wrap: nowrap;
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 21px;
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.looks .look,
+.looks .look.custom {
+  flex: none;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 19px;
+  background: none;
+  box-shadow: none;
+  color: var(--fg-muted);
+  text-align: center;
+}
+.looks .look.custom:not([aria-checked='true']) {
+  box-shadow: none;
+}
+.looks button.look:hover:enabled {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--fg);
+}
+.looks .look[aria-checked='true'],
+.looks button.look[aria-checked='true']:hover:enabled {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.looks .look span {
+  font: 700 15px/1.2 var(--font-sans);
+  letter-spacing: 0;
+}
+.look canvas {
+  display: none;
+}
+#settings-content .setting-row {
+  min-height: 56px;
+  border-radius: 12px;
+}
+#settings-content .setting-row.focused {
+  background: color-mix(in srgb, var(--accent) 17%, transparent);
+  box-shadow: none;
+}
+#settings-content .setting-label,
+.runtime-title,
+.fact-item h3 {
+  font-size: 17px;
+}
+#settings-content .adv-section-title,
+.card-head .card-title {
+  font-size: 19px;
+  line-height: 24px;
+}
+.picker,
+.sub-link,
+.btn,
+.inspector .settings-tools .btn,
+#row-console .seg-btn {
+  height: 40px;
+  border-radius: 11px;
+  font-size: 16px;
+}
+.btn.sm {
+  height: 36px;
+  font-size: 15px;
+}
+.btn.icon-only {
+  width: 40px;
+}
+.btn.sm.icon-only {
+  width: 36px;
+}
+.picker,
+.sub-link {
+  background: color-mix(in srgb, var(--bg) 42%, transparent);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.picker .step {
+  width: 38px;
+  color: var(--fg);
+}
+.choice {
+  font-size: 16px;
+}
+.pips i {
+  height: 4px;
+  border-radius: 2px;
+}
+#row-console .seg-btn {
+  padding-inline: 13px;
+}
+/* A tick says "on" without relying on the colour. */
+.switch,
+.switch-track {
+  height: 30px;
+}
+.switch-track {
+  width: 54px;
+}
+.switch-track::after {
+  width: 24px;
+  height: 24px;
+}
+.switch input:checked + .switch-track::after {
+  transform: translateX(calc(var(--inline-sign) * 24px));
+  background: var(--accent-fg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.4 3.4L17 9'/%3E%3C/svg%3E") center / contain;
+}
+#settings-content .slider-input::-webkit-slider-runnable-track {
+  height: 7px;
+}
+#settings-content .slider-input::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  margin-top: -7.5px;
+}
+/* What the chosen row does needs no card of its own inside the glass. */
+#canvas .settings-shell :is(#row-info, #vram-card) {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.settings-shell .inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-block: 24px;
+}
+.settings-shell .inspector .settings-tools {
+  margin: 0;
+}
+.fit-meter #vram-toggle {
+  gap: 4px 8px;
+  width: 100%;
+  min-width: 0;
+}
+.side-card {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+#row-info h2,
+.side-card h2 {
+  font-size: 21px;
+}
+#row-info p,
+.side-card p {
+  font-size: 16px;
+  line-height: 23px;
+}
+
+/* ------------------------------------------------------------------ Play */
+.app-frame .actionbar {
+  height: 76px;
+  min-height: 76px;
+  margin-top: calc(-1 * var(--air));
+  padding-inline: 16px 0;
+  border: 0;
+  background: none;
+}
+#rail-status-text {
+  font-size: 18px;
+}
+#rail-status-detail,
+.key-hints {
+  font-size: 15px;
+}
+#topbar-launch,
+#launch-more {
+  height: 56px;
+  border-radius: 28px;
+}
+#topbar-launch {
+  min-width: 190px;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
+  background: var(--play);
+  font: 850 24px/1 var(--font-sans);
+}
+#topbar-launch.is-running {
+  border-radius: 28px;
+}
+#launch-more {
+  width: 48px;
+  background: var(--play-end, var(--accent));
+  border-start-start-radius: 8px;
+  border-end-start-radius: 8px;
+}
+#launch-menu {
+  bottom: 84px;
+}
+.action-menu button {
+  min-height: 42px;
+  font-size: 16px;
+}
+.app-frame :focus-visible {
+  outline-width: 3px;
+}
+
+/* --------------------------------------------------------- small windows */
+@media (max-width: 1020px) {
+  .bar .rail-update-btn {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --inset: 10px;
+    --air: 10px;
+    --gutter: 16px;
+  }
+  #settings-profile-bar:popover-open {
+    top: 133px;
+  }
+  .nv-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nv .badge {
+    position: absolute;
+    inset: -4px -4px auto auto;
+  }
+  .glass .tab-track {
+    gap: 16px;
+  }
+  #graphics-top:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .looks .look,
+  .looks .look.custom {
+    flex: 1 1 auto;
+    padding-inline: 6px;
+  }
+  .settings-shell .inspector {
+    padding-inline: 18px;
+  }
+}
+@media (max-height: 600px) {
+  #settings-profile-bar:popover-open {
+    top: 117px;
+  }
+  .bar {
+    height: 54px;
+  }
+  .glass .tabs {
+    height: 46px;
+  }
+  .app-frame .actionbar {
+    height: 66px;
+    min-height: 66px;
+  }
+}
+
+/* Long words break where the language allows, never in the middle of a syllable. */
+:is(.setting-label, .preset-name, .preset-card, .seg-btn) {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
