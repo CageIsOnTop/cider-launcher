@@ -2609,4 +2609,6 @@ export default {
   "Lets the graphics card draw some parts of the picture in less detail than others.": "グラフィックカードが、画面の一部をほかの部分より粗く描けるようにします。",
   "How good the light looks as the day goes by.": "時間帯の移り変わりに伴う光の見た目の良さです。",
   "Below zero makes textures sharper. Above zero makes them softer.": "0より小さいとテクスチャが鮮明になり、0より大きいと柔らかくなります。",
+  "Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.": "先にウィンドウ上部で使用する Cider を選んでください。MOD はその隣の mods フォルダーに入ります。",
+  "Added {0}. Native mods are off. Switch them on under My mods to use it.": "{0} を追加しました。ネイティブ MOD はオフです。使うには「マイ MOD」でオンにしてください。",
 } satisfies Record<string, string>

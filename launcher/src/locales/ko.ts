@@ -2657,4 +2657,6 @@ export default {
   "Lets the graphics card draw some parts of the picture in less detail than others.": "그래픽 카드가 화면의 일부를 다른 부분보다 덜 자세하게 그리게 합니다.",
   "How good the light looks as the day goes by.": "하루가 흘러감에 따라 빛이 얼마나 좋게 보이는지 정합니다.",
   "Below zero makes textures sharper. Above zero makes them softer.": "0보다 낮으면 텍스처가 더 선명해지고, 0보다 높으면 더 부드러워집니다.",
+  "Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.": "먼저 창 위쪽에서 사용할 Cider를 선택하세요. 모드는 그 옆의 mods 폴더에 저장됩니다.",
+  "Added {0}. Native mods are off. Switch them on under My mods to use it.": "{0}을(를) 추가했습니다. 네이티브 모드가 꺼져 있습니다. 사용하려면 내 모드에서 켜세요.",
 } satisfies Record<string, string>

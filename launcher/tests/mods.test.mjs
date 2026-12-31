@@ -578,6 +578,38 @@ test('an update that cannot be put in place is not called done', async () => {
   assert.deepEqual(said, ['Mods can be changed once the current task is done.'])
 })
 
+test('nothing is downloaded or added until it is clear which Cider folder is in use', async () => {
+  const { app, calls, add } = await adding({ coreMismatch: { selected: 'old', bundled: 'new' } })
+  await assert.rejects(add, /^Error: Choose which Cider|Choose which Cider/)
+  assert.deepEqual(calls, ['cancel_mod'])
+  delete app.coreMismatch
+  await add()
+  assert.deepEqual(calls, ['cancel_mod', 'install_mod', 'cancel_mod'])
+
+  const asked = []
+  const get = await page(['getMod'], {
+    jobs: new Map(), coreMismatch: { selected: 'old', bundled: 'new' }, modsLocked: () => false,
+    setJob() {}, invoke: async command => { asked.push(command) },
+  })
+  await assert.rejects(() => get.getMod('rain'), /Choose which Cider/)
+  assert.deepEqual(asked, [])
+})
+
+test('a new mod is not said to load while native mods are off', async () => {
+  const added = async (off, noMods, mods) => {
+    const { app, said } = await adding({
+      config: { launch: { disableNativeMods: off } }, mods: { noMods, mods, packages: [{ id: 'rain', files: ['a.asi'] }] },
+    })
+    await app.finishAdding({ id: 'rain', name: 'Rain', token: 1, installed: false, files: [], needs: [], left: [] })
+    return said[0]
+  }
+  const native = [{ path: 'a.asi' }]
+  assert.match(await added(false, false, native), /loads the next time you play/)
+  assert.match(await added(true, false, native), /Native mods are off/)
+  assert.match(await added(false, true, native), /Native mods are off/)
+  assert.match(await added(true, false, []), /loads the next time you play/, 'VISE loads its own plugins')
+})
+
 test('an update waits for the mod that is being added just now', async () => {
   const { app, calls, said, add } = await adding({ modsBusy: true })
   const done = add()

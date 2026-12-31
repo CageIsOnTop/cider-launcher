@@ -2631,4 +2631,6 @@ export default {
   "Lets the graphics card draw some parts of the picture in less detail than others.": "Cho phép card đồ họa vẽ một số phần của hình ảnh với ít chi tiết hơn các phần khác.",
   "How good the light looks as the day goes by.": "Ánh sáng trông đẹp đến mức nào khi thời gian trong ngày trôi qua.",
   "Below zero makes textures sharper. Above zero makes them softer.": "Dưới 0, kết cấu nét hơn. Trên 0, kết cấu mềm hơn.",
+  "Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.": "Trước tiên, hãy chọn Cider muốn dùng ở đầu cửa sổ. Mod được lưu vào thư mục mods bên cạnh nó.",
+  "Added {0}. Native mods are off. Switch them on under My mods to use it.": "Đã thêm {0}. Mod native đang tắt. Hãy bật chúng trong Mod của tôi để dùng.",
 } satisfies Record<string, string>

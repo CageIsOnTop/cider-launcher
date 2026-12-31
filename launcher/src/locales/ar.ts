@@ -2453,4 +2453,6 @@ export default {
   "Lets the graphics card draw some parts of the picture in less detail than others.": "يتيح لبطاقة الرسومات رسم بعض أجزاء الصورة بتفاصيل أقل من غيرها.",
   "How good the light looks as the day goes by.": "مدى جودة الضوء مع مرور اليوم.",
   "Below zero makes textures sharper. Above zero makes them softer.": "تحت الصفر تصبح الخامات أوضح. وفوق الصفر تصبح أنعم.",
+  "Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.": "اختر أولًا نسخة Cider التي تريد استخدامها من أعلى النافذة. تُحفظ التعديلات في مجلد mods بجانبها.",
+  "Added {0}. Native mods are off. Switch them on under My mods to use it.": "أُضيف {0}. تعديلات DLL وASI متوقفة. شغّلها ضمن «تعديلاتي» لاستخدامه.",
 } satisfies Record<string, string>

@@ -355,6 +355,8 @@ async function finishAdding(report: ModReport, byHand = false): Promise<void> {
   }
   const reports: ModReport[] = []
   try {
+    // Another Cider folder may still be selected, and its mods folder is not the one beside this launcher.
+    if (state.coreMismatch) throw t('Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.')
     const answer = await agree(report, byHand)
     if (!answer) return
     const wanted = answer.needs ? report.needs.filter(need => need.ready).map(need => need.id) : []
@@ -376,8 +378,13 @@ async function finishAdding(report: ModReport, byHand = false): Promise<void> {
     }, t('Saving…'))
     if (!began) return
     if (failed !== undefined) throw failed
-    if (state.mods?.packages?.some(item => item.id === report.id)) {
+    const added = state.mods?.packages?.find(item => item.id === report.id)
+    if (added) {
+      // VISE loads its own plugins and scripts, whatever this switch says.
+      const off = () => (state.config.launch.disableNativeMods || state.mods!.noMods)
+        && state.mods!.mods.some(file => added.files.includes(file.path))
       setNotice(report.installed ? t('Updated. The old version is kept, so you can go back in Details.')
+        : off() ? t('Added {0}. Native mods are off. Switch them on under My mods to use it.', report.name)
         : t('Added {0}. It loads the next time you play.', report.name))
     }
   } finally {
@@ -390,6 +397,7 @@ async function finishAdding(report: ModReport, byHand = false): Promise<void> {
 async function getMod(id: string): Promise<void> {
   if (jobs.has(id)) return
   if (modsLocked()) throw t('Mods can be changed once the current task is done.')
+  if (state.coreMismatch) throw t('Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.')
   setJob(id, '0 %')
   try {
     await finishAdding(await invoke<ModReport>('prepare_mod', { config: state.config, id }))

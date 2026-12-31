@@ -2642,4 +2642,6 @@ export default {
   "Lets the graphics card draw some parts of the picture in less detail than others.": "让显卡以较少的细节绘制画面的某些部分。",
   "How good the light looks as the day goes by.": "一天之中光线变化的画面质量。",
   "Below zero makes textures sharper. Above zero makes them softer.": "低于零时纹理更清晰，高于零时更柔和。",
+  "Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.": "请先在窗口顶部选择要使用的 Cider。模组会放入它旁边的 mods 文件夹。",
+  "Added {0}. Native mods are off. Switch them on under My mods to use it.": "已添加 {0}。原生模组已关闭。请在“我的模组”中开启后使用。",
 } satisfies Record<string, string>

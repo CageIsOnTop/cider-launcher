@@ -2453,4 +2453,6 @@ export default {
   "Lets the graphics card draw some parts of the picture in less detail than others.": "Ekran kartının görüntünün bazı bölümlerini diğerlerinden daha az ayrıntıyla çizmesini sağlar.",
   "How good the light looks as the day goes by.": "Gün ilerledikçe ışığın ne kadar iyi göründüğü.",
   "Below zero makes textures sharper. Above zero makes them softer.": "Sıfırın altında dokular keskinleşir. Sıfırın üstünde yumuşar.",
+  "Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.": "Önce pencerenin üst kısmından hangi Cider'ın kullanılacağını seçin. Modlar onun yanındaki mods klasörüne gider.",
+  "Added {0}. Native mods are off. Switch them on under My mods to use it.": "{0} eklendi. Yerel modlar kapalı. Kullanmak için Modlarım bölümünden açın.",
 } satisfies Record<string, string>

@@ -2453,4 +2453,6 @@ export default {
   "Lets the graphics card draw some parts of the picture in less detail than others.": "Permette alla scheda grafica di disegnare alcune parti dell'immagine con meno dettagli di altre.",
   "How good the light looks as the day goes by.": "Quanto è bella la luce nel corso della giornata.",
   "Below zero makes textures sharper. Above zero makes them softer.": "Sotto lo zero le texture sono più nitide. Sopra lo zero sono più morbide.",
+  "Choose which Cider to use at the top of the window first. Mods go in the mods folder beside it.": "Scegli prima quale Cider usare nella parte alta della finestra. Le mod vanno nella cartella mods accanto.",
+  "Added {0}. Native mods are off. Switch them on under My mods to use it.": "{0} aggiunta. Le mod native sono disattivate. Attivale in Le mie mod per usarla.",
 } satisfies Record<string, string>
