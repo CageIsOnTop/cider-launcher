@@ -107,6 +107,7 @@ Section "Uninstall"
   RMDir "$INSTDIR\scripts"
   RMDir "$INSTDIR\linux"
   RMDir "$INSTDIR\licenses"
+  RMDir "$INSTDIR\mods"
   RMDir "$INSTDIR"
 
   ; Clean registry entries

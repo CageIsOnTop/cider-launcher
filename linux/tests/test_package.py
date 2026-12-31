@@ -23,7 +23,7 @@ FILES = (
     "LICENSE", "CHANGELOG.md", "README.md", "cider.exe",
     "licenses/Archivo-OFL.txt",
     "licenses/D3D12MA-LICENSE.txt", "licenses/D3D12MA-NOTICES.txt",
-    "licenses/NIS-LICENSE.txt", "licenses/Palm-LICENSE.txt", "licenses/VI-Ultrawide-CREDITS.txt", "linux/README.md",
+    "licenses/NIS-LICENSE.txt", "licenses/Palm-LICENSE.txt", "licenses/VI-Ultrawide-CREDITS.txt", "linux/README.md", "mods/README.txt",
     "linux/common.sh", "linux/run.sh", "linux/setup.sh", *SHADERS,
 )
 

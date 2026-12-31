@@ -48,7 +48,7 @@ try {
     $source = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '..\build-release.ps1'))
     [IO.File]::WriteAllText($packager, $source.Replace('\release\cider.exe', '\release\ManifestFixture.exe'))
     foreach ($file in @('LICENSE', 'README.md', 'scripts/get-runtimes.ps1', 'crates/larp-ultrawide/CREDITS.txt',
-        'crates/larp-gpu/d3d12ma/LICENSE.txt', 'crates/larp-gpu/d3d12ma/NOTICES.txt', 'third-party/palm/LICENSE')) {
+        'crates/larp-gpu/d3d12ma/LICENSE.txt', 'crates/larp-gpu/d3d12ma/NOTICES.txt', 'third-party/palm/LICENSE', 'docs/mods-folder.txt')) {
         Set-FixtureFile $file 'fixture'
     }
     $archivoLicense = [IO.File]::ReadAllText((Join-Path $PSScriptRoot '../../crates/larp-overlay/assets/OFL.txt'))
@@ -406,6 +406,7 @@ public class ManifestFixture {
     if ($sums -ne "$((Get-FileHash -LiteralPath $zip).Hash)  cider-win64.zip") { throw 'Incorrect sums.' }
     $archive = [IO.Compression.ZipFile]::OpenRead($zip)
     try {
+        if (-not $archive.GetEntry('mods/README.txt')) { throw 'Missing mods folder.' }
         $reader = [IO.StreamReader]::new($archive.GetEntry('licenses/Archivo-OFL.txt').Open())
         try {
             if ($reader.ReadToEnd() -cne $archivoLicense) { throw 'Changed standalone Archivo license.' }
@@ -467,7 +468,7 @@ public class ManifestFixture {
     $entries = @(python -B -c "import sys, tarfile; print(*tarfile.open(sys.argv[1]).getnames(), sep='\n')" $linuxArchive)
     if ($LASTEXITCODE -or 'cider/cider-launcher' -notin $entries -or
         'cider/licenses/Archivo-OFL.txt' -notin $entries -or
-        'cider/licenses/NIS-LICENSE.txt' -notin $entries -or
+        'cider/licenses/NIS-LICENSE.txt' -notin $entries -or 'cider/mods/README.txt' -notin $entries -or
         @($entries -like '*launcher*').Count -ne 1 -or @($entries -like '*.py').Count -ne 0 -or
         (Compare-Object @($expected | ForEach-Object { "cider/$_" }) @($entries -like 'cider/shader-replace/*.*'))) {
         throw "Incorrect Linux archive: $entries"

@@ -20,6 +20,7 @@
 - Benchmark: runs from before the project was renamed are back in the history.
 - System no longer reports the bundled shaders as changed. They are now checked against the shader compiler that Microsoft publishes, so anyone can build a matching set.
 - The bundled road shader is used only with the graphics settings and cards it is right for. Cider mistook it for a file of the player's own, which mattered on some Radeon cards and with changed texture sharpness.
+- The release has a `mods` folder from the start, with a short note on how to add mods.
 - The guide says how to download, check and build Cider, and the build script keeps your user name out of the programs.
 - Cider starts its own version numbers here. It is built on version 0.9.2 of the original project, whose changelog follows below.
 - New launcher and in-game menu: deep violet, with a bar along the top and one panel for the settings.

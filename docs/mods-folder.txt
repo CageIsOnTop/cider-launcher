@@ -1,0 +1,16 @@
+Your mods go in this folder.
+
+THE EASY WAY
+Open Cider, choose Mods, find a mod under Browse and select Add. Cider
+downloads it and puts its files in the right place. Already have a file?
+Choose My mods, then Add a file.
+
+BY HAND
+Copy the mod's .asi or .dll files straight into this folder, next to this
+note. Do not leave them inside a ZIP. Close the game first.
+
+Some mods are made of scripts and need VISE. Add those from the launcher,
+because their files belong in other folders.
+
+Turn mods on and off in the launcher under Mods > My mods. Only use mods
+from people you trust. A mod can do anything a program can.
