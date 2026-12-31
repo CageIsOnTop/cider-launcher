@@ -20,6 +20,7 @@
 - Benchmark: runs from before the project was renamed are back in the history.
 - System no longer reports the bundled shaders as changed. They are now checked against the shader compiler that Microsoft publishes, so anyone can build a matching set.
 - The bundled road shader is used only with the graphics settings and cards it is right for. Cider mistook it for a file of the player's own, which mattered on some Radeon cards and with changed texture sharpness.
+- The release ZIP is named after its version, such as `cider-0.0.1.zip`.
 - The release has a `mods` folder from the start, with a short note on how to add mods.
 - Cider asks which copy to use before it adds a mod when another Cider folder is still selected, so downloads do not land in the older one.
 - Adding a mod while native mods are off says so, instead of promising that it loads.

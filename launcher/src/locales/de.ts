@@ -688,7 +688,7 @@ export default {
   "Your processor is too old for this version of Cider (it needs x86-64-v3). Missing: {0}.": "Diese Version benötigt eine x86-64-v3-CPU. Nicht verfügbare Funktionen: {0}.",
   "There is no shader cache yet. Prepare the shaders first.": "Der Cache-Ordner existiert noch nicht. Bereite zuerst die Shader vor.",
   "The driver's shader heap is raised for cider.exe (fewer 0x887A0005 device resets).": "Der Treiber reserviert für cider.exe mehr Shader-Speicher. Dadurch kommt es seltener zu GPU-Resets mit dem Fehler 0x887A0005.",
-  "Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder.": "Im Ordner von cider.exe fehlt der Ordner shader-replace. Entpacke das gesamte Archiv cider-win64.zip einschließlich shader-replace in einen einzigen Ordner.",
+  "Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder.": "Im Ordner von cider.exe fehlt der Ordner shader-replace. Entpacke das gesamte ZIP-Archiv von Cider einschließlich shader-replace in einen einzigen Ordner.",
   "Downloading official archive": "Offizielles Archiv wird heruntergeladen",
   "Verifying SHA-256 checksum…": "SHA-256-Prüfsumme wird geprüft…",
   "Verifying archive files": "Dateien im Archiv werden geprüft",

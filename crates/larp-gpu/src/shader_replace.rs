@@ -945,7 +945,7 @@ fn read(dir: &Path, bundled: bool) -> Result<Replacements, String> {
         tracing::warn!(
             file = %file.path.display(),
             "shader replacement refused: {why}. \
-             Using the translation. Reinstall with Cider-Setup.exe or extract the full cider-win64.zip."
+             Using the translation. Reinstall with Cider-Setup.exe or extract the full Cider ZIP."
         );
         false
     });

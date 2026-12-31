@@ -63,7 +63,7 @@ pub(crate) fn capabilities(base: &Path, c: &Config) -> Capabilities {
     let root = c.paths.larp_exe.parent().map(Path::to_owned);
     let facts = Capabilities {
         update_mode: "manual",
-        archive: "cider-win64.zip",
+        archive: concat!("cider-", env!("CARGO_PKG_VERSION"), ".zip"),
         profile: true,
         agility: true,
         shortcut: true,

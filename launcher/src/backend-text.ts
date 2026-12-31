@@ -96,9 +96,9 @@ export function backendText(source: string): string {
   const gpu = /^(\d+) graphics card\(s\): (.+)\. Which one the game uses was not checked\.$/.exec(source)
   if (gpu) return t('{0} graphics card(s): {1}. Which one the game uses was not checked.', gpu[1], gpu[2])
   // The expected directory can contain parentheses and is only shown here.
-  const missingShaders = /^Missing 'shader-replace' folder next to cider\.exe \((.+)\)\. Extract the full cider-win64\.zip archive \(including the shader-replace folder\) into one folder, not just the \.exe files\.$/.exec(source)
+  const missingShaders = /^Missing 'shader-replace' folder next to cider\.exe \((.+)\)\. Extract the full Cider ZIP archive \(including the shader-replace folder\) into one folder, not just the \.exe files\.$/.exec(source)
   if (missingShaders) {
-    return t('Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder.') + ' (' + missingShaders[1] + ')'
+    return t('Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder.') + ' (' + missingShaders[1] + ')'
   }
   const singleKey = /^([A-Za-z0-9_]+) accepts only one key\. Remove extra bindings before saving\.$/.exec(source)
   if (singleKey) return t('{0}: {1}', singleKey[1], t('This action can only have one key.'))

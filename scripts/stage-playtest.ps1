@@ -7,7 +7,7 @@ Use a portable build from this checkout's HEAD with its SHA256SUMS.txt.
 The report's references are relative to the receipt directory (proof.py --root).
 No save or cache is replaced. Keep the old installation and the transaction files.
 .EXAMPLE
-.\scripts\stage-playtest.ps1 -Package dist\cider-win64.zip -Profile profile.json -JsonOut playtest.json
+.\scripts\stage-playtest.ps1 -Package dist\cider-0.0.1.zip -Profile profile.json -JsonOut playtest.json
 .EXAMPLE
 .\scripts\stage-playtest.ps1 --restore F:\private\receipt.json -JsonOut playtest.json
 #>
@@ -448,7 +448,7 @@ def playtest(operation, source, output, profile=None):
             result["transactionId"] = tx
         else:
             require(profile, "stage requires -Profile")
-            require(source.name == ZIP and source.is_file(), "missing package")
+            require(ZIP.fullmatch(source.name) and source.is_file(), "missing package")
             path = BASE / "playtests" / tx / JOURNAL
         base = full_path(BASE)
         phase = "lock"

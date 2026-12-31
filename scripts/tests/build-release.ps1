@@ -149,10 +149,10 @@ version = "1.2.3"
     Set-FixtureFile '.git/info/exclude' (($baseline + '/dist/') -join "`n")
     foreach ($i in 1..7) { Set-FixtureFile "launcher/src-tauri/icons/icon-$i.png" 'draft' }
     Set-FixtureFile 'dist/Cider-Setup.exe' 'old installer'
-    Set-FixtureFile 'dist/cider-win64.zip' 'old zip'
+    Set-FixtureFile 'dist/cider-1.2.3.zip' 'old zip'
     Set-FixtureFile 'dist/cider-win64/README.md' 'old folder'
     $setup = Join-Path $fixture 'dist\Cider-Setup.exe'
-    $zip = Join-Path $fixture 'dist\cider-win64.zip'
+    $zip = Join-Path $fixture 'dist\cider-1.2.3.zip'
     # A missing installer tool must be diagnosed before checking an absent
     # binary, even in a checkout whose name contains wildcard characters.
     $oldNsis = $env:MAKENSIS
@@ -403,7 +403,7 @@ public class ManifestFixture {
     }
     if (Test-Path -LiteralPath $setup) { throw 'Stale installer survived.' }
     $sums = [IO.File]::ReadAllText((Join-Path $fixture 'dist\SHA256SUMS.txt')).Trim()
-    if ($sums -ne "$((Get-FileHash -LiteralPath $zip).Hash)  cider-win64.zip") { throw 'Incorrect sums.' }
+    if ($sums -ne "$((Get-FileHash -LiteralPath $zip).Hash)  cider-1.2.3.zip") { throw 'Incorrect sums.' }
     $archive = [IO.Compression.ZipFile]::OpenRead($zip)
     try {
         if (-not $archive.GetEntry('mods/README.txt')) { throw 'Missing mods folder.' }
@@ -440,7 +440,7 @@ public class ManifestFixture {
     $linuxArchive = Join-Path $fixture "dist\$linuxName"
     Set-FixtureFile "dist/$linuxName" 'old archive'
     $assets = @(& $mirror @mirrorArgs)
-    if (Compare-Object @('cider-win64.zip', 'SHA256SUMS.txt') $assets) { throw "Unexpected Windows assets: $assets" }
+    if (Compare-Object @('cider-1.2.3.zip', 'SHA256SUMS.txt') $assets) { throw "Unexpected Windows assets: $assets" }
 
     foreach ($bad in @(
         @{},
@@ -459,12 +459,12 @@ public class ManifestFixture {
     & $packager -TargetDir $target -SkipBuild -SkipInstaller -SkipManifestCheck -WithLinux @linuxBuild
     $sums = @(Get-Content -LiteralPath (Join-Path $fixture 'dist\SHA256SUMS.txt'))
     $expectedSums = @(
-        "$((Get-FileHash -LiteralPath $zip).Hash)  cider-win64.zip"
+        "$((Get-FileHash -LiteralPath $zip).Hash)  cider-1.2.3.zip"
         "$((Get-FileHash -LiteralPath $linuxArchive).Hash)  $linuxName"
     )
     if (Compare-Object $expectedSums $sums) { throw "Incorrect combined sums: $sums" }
     $assets = @(& $mirror @mirrorArgs)
-    if (Compare-Object @('cider-win64.zip', $linuxName, 'SHA256SUMS.txt') $assets) { throw "Unexpected combined assets: $assets" }
+    if (Compare-Object @('cider-1.2.3.zip', $linuxName, 'SHA256SUMS.txt') $assets) { throw "Unexpected combined assets: $assets" }
     $entries = @(python -B -c "import sys, tarfile; print(*tarfile.open(sys.argv[1]).getnames(), sep='\n')" $linuxArchive)
     if ($LASTEXITCODE -or 'cider/cider-launcher' -notin $entries -or
         'cider/licenses/Archivo-OFL.txt' -notin $entries -or

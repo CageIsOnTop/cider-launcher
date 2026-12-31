@@ -81,13 +81,13 @@ fn info(release: ReleaseMetadata, requested: Option<&str>) -> Result<UpdateInfo>
         );
         Ok(file)
     };
-    let zip = asset(ASSET_NAME)?;
+    let latest_version = tag[1..].to_owned();
+    let zip = asset(&asset_name(&latest_version))?;
     let sums = asset(CHECKSUMS_NAME)?;
     ensure!(
         (1..=MAX_RELEASE_ZIP).contains(&zip.size) && (1..=65536).contains(&sums.size),
         "Invalid release asset size"
     );
-    let latest_version = tag[1..].to_owned();
     Ok(UpdateInfo {
         current_version: CURRENT_VERSION.to_owned(),
         update_available: is_newer(CURRENT_VERSION, &latest_version),
@@ -208,11 +208,11 @@ mod tests {
             html_url: format!("{}/tag/{tag}", RELEASE_PAGE),
             draft: false,
             prerelease: false,
-            assets: [ASSET_NAME, CHECKSUMS_NAME]
+            assets: [asset_name(&tag[1..]), CHECKSUMS_NAME.into()]
                 .map(|name| ReleaseAsset {
-                    name: name.into(),
                     size: 42,
                     browser_download_url: format!("{}/download/{tag}/{name}", RELEASE_PAGE),
+                    name,
                 })
                 .into(),
         }
@@ -268,6 +268,9 @@ mod tests {
         let mut bad = fixture(tag);
         bad.assets[1].browser_download_url = format!("https://git.vodka.build/skuza/vodka/releases/download/{tag}/{CHECKSUMS_NAME}");
         assert!(info(bad, Some(tag)).is_err());
+        let mut old = fixture(tag);
+        old.assets[0] = fixture("v0.4.15").assets.remove(0);
+        assert!(info(old, Some(tag)).is_err());
         let mut dup = fixture(tag);
         dup.assets.push(fixture(tag).assets.remove(0));
         assert!(info(dup, Some(tag)).is_err());

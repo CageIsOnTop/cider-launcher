@@ -688,7 +688,7 @@ export default {
   "Your processor is too old for this version of Cider (it needs x86-64-v3). Missing: {0}.": "Bu sürüm için x86-64-v3 işlemci gerekir. Kullanılamayan özellikler: {0}.",
   "There is no shader cache yet. Prepare the shaders first.": "Önbellek klasörü henüz yok. Önce gölgelendiricileri hazırlayın.",
   "The driver's shader heap is raised for cider.exe (fewer 0x887A0005 device resets).": "Sürücü, cider.exe için shader belleğini artırdı. Böylece 0x887A0005 hatası nedeniyle aygıtın sıfırlanma sıklığı azalır.",
-  "Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder.": "cider.exe ile aynı dizinde shader-replace klasörü eksik. cider-win64.zip arşivinin tamamını shader-replace klasörüyle birlikte tek bir klasöre çıkarın.",
+  "Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder.": "cider.exe ile aynı dizinde shader-replace klasörü eksik. Cider ZIP arşivinin tamamını shader-replace klasörüyle birlikte tek bir klasöre çıkarın.",
   "Downloading official archive": "Resmî arşiv indiriliyor",
   "Verifying SHA-256 checksum…": "SHA-256 sağlama toplamı doğrulanıyor…",
   "Verifying archive files": "Arşivdeki dosyalar doğrulanıyor",

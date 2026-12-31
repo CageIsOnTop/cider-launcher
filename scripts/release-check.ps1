@@ -268,9 +268,9 @@ def release(dist, evidence, output, profile=None):
         baseline, manifest = provenance(source("build"), pkg)
         step = "REBUILD"
         def verify_dist():
-            for key, name in (("zip", ZIP), ("setup", SETUP), ("checksums", "SHA256SUMS.txt")):
+            for key, name in (("zip", zip_name(pkg["version"])), ("setup", SETUP), ("checksums", "SHA256SUMS.txt")):
                 require(proof.sha(source(key)) == proof.sha(proof.local(dist, name)), "stale " + key)
-            require(inspect_package(dist / ZIP, pkg["revision"], pkg["version"], True) == pkg, "stale package")
+            require(inspect_package(dist / zip_name(pkg["version"]), pkg["revision"], pkg["version"], True) == pkg, "stale package")
             for name in ("README.md", "CHANGELOG.md", "LICENSE"):
                 require(proof.sha(dist / "cider-win64" / name) == proof.sha(REPO / name), "stale copy " + name)
         verify_dist()

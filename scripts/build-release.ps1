@@ -587,7 +587,8 @@ if ($actualShaderPack -cne $pinnedShaderPack) {
 }
 
 $package = 'cider-win64'
-$zipName = "$package.zip"
+# The ZIP carries the version. The folder beside it keeps one name for the checks.
+$zipName = "cider-$version.zip"
 $setupName = 'Cider-Setup.exe'
 $linuxName = 'cider-linux-x86_64.tar.gz'
 $dist = Join-Path $repo 'dist'

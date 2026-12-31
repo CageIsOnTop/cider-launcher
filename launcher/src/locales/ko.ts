@@ -686,7 +686,7 @@ export default {
   "For the next few starts, Cider notes a little more about crashes for your report. Turn it off in Settings → Advanced if you like.": "다음 실행부터 보고용으로 간단한 충돌 정보를 기록합니다. 설정 → 고급에서 끌 수 있습니다.",
   "Save extra details in launcher.log after a GPU crash. May reduce performance.": "GPU 오류 발생 시 launcher.log에 추가 정보를 기록합니다. 성능이 저하될 수 있습니다.",
   "Your processor is too old for this version of Cider (it needs x86-64-v3). Missing: {0}.": "이 버전에는 x86-64-v3 CPU가 필요합니다. 사용할 수 없는 기능은 {0}입니다.",
-  "Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder.": "cider.exe와 같은 위치에 shader-replace 폴더가 없습니다. shader-replace 폴더를 포함한 cider-win64.zip의 전체 내용을 한 폴더에 압축 해제하세요.",
+  "Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder.": "cider.exe와 같은 위치에 shader-replace 폴더가 없습니다. shader-replace 폴더를 포함한 Cider ZIP 파일의 전체 내용을 한 폴더에 압축 해제하세요.",
   "The launcher is still busy with something else": "런처에서 다른 작업이 진행 중입니다",
   "Saves can be imported once the current task is done.": "세이브를 가져오기 전에 현재 작업을 중지하세요.",
   "Choose a save folder separate from the current Cider saves.": "현재 Cider 세이브 폴더와 분리된 세이브 폴더를 선택하세요.",

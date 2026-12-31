@@ -249,7 +249,7 @@ pub(crate) fn check_shader_replace(config: &Config, root: &Path) -> Check {
             if crate::platform::WRAPPED {
                 "The shader-replace folder is missing. Extract the whole Linux archive or choose a shader folder."
             } else {
-                "Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder."
+                "Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder."
             },
         );
     };

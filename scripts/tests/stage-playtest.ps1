@@ -86,7 +86,8 @@ class Local(Offline):
         self.base = self.root / "private"
         self.base.mkdir()
         self.old = self.root / "installed"
-        self.zip = distribution(self.root / "dist")
+        version = tomllib.loads((REPO / "apps/larp/Cargo.toml").read_text("utf-8"))["package"]["version"]
+        self.zip = distribution(self.root / "dist", version)
         shutil.copytree(self.zip.parent / "cider-win64", self.old)
         (self.old / "bindings.ini").write_text("custom")
         game = self.root / "game"

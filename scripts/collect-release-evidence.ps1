@@ -129,7 +129,7 @@ def virage_run(root, plan, stage, role, track, visual):
 
 def build_inputs(root, dist, plan, lock, head):
     version = tomllib.loads((REPO / "apps/larp/Cargo.toml").read_text("utf-8"))["package"]["version"]
-    pkg = inspect_package(dist / ZIP, head, version, True)
+    pkg = inspect_package(dist / zip_name(version), head, version, True)
     baseline = proof.read(full_path(plan["baselineInventory"]))
     proof.verify_package(baseline, full_path(plan["baselineStage"]))
     proof.atomic(root / "A.json", baseline)
@@ -147,7 +147,7 @@ def build_inputs(root, dist, plan, lock, head):
     proof.atomic(path, build)
     provenance(path, pkg)
     p = dict(package=pkg, profileLock=lock, build=private_ref(root, path, "build"))
-    for key, name in (("zip", ZIP), ("setup", SETUP), ("checksums", "SHA256SUMS.txt")):
+    for key, name in (("zip", zip_name(version)), ("setup", SETUP), ("checksums", "SHA256SUMS.txt")):
         p[key] = copy(dist / name, name, key)
     return p
 
@@ -200,7 +200,7 @@ def resume_release(root, dist, output, profile, digest):
     require(proof.read(proof.verify(root, saved["tools"])) == tool_identity(), "stale collector")
     p = saved["inputs"]
     require(p["profileLock"] == proof.read(profile), "stale requested profile")
-    require(inspect_package(dist / ZIP, p["package"]["revision"], p["package"]["version"], True) == p["package"],
+    require(inspect_package(dist / zip_name(p["package"]["version"]), p["package"]["revision"], p["package"]["version"], True) == p["package"],
             "stale distribution")
     for key in ("build", "zip", "setup", "checksums", "prepare", "prologue"):
         proof.verify(root, p[key])

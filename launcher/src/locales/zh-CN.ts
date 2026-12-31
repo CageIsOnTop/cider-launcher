@@ -686,7 +686,7 @@ export default {
   "For the next few starts, Cider notes a little more about crashes for your report. Turn it off in Settings → Advanced if you like.": "接下来的几次运行会记录简要崩溃信息，便于报告问题。可在“设置 → 高级”中关闭。",
   "Save extra details in launcher.log after a GPU crash. May reduce performance.": "GPU 崩溃时将更多信息保存到 launcher.log。可能会降低性能。",
   "Your processor is too old for this version of Cider (it needs x86-64-v3). Missing: {0}.": "此版本需要支持 x86-64-v3 的处理器。不可用的功能：{0}。",
-  "Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder.": "cider.exe 所在目录中缺少 shader-replace 文件夹。请将 cider-win64.zip 的全部内容（包括 shader-replace）解压到同一个文件夹中。",
+  "Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder.": "cider.exe 所在目录中缺少 shader-replace 文件夹。请将 Cider ZIP 的全部内容（包括 shader-replace）解压到同一个文件夹中。",
   "The launcher is still busy with something else": "启动器正在执行其他操作",
   "Saves can be imported once the current task is done.": "请先停止当前操作，再导入存档。",
   "Choose a save folder separate from the current Cider saves.": "请选择与当前 Cider 存档文件夹相互独立的存档文件夹。",

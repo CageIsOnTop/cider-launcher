@@ -107,9 +107,14 @@ licenses/VI-Ultrawide-CREDITS.txt mods/README.txt""".split())
 SHADER = re.compile(r"shader-replace/[0-9a-f]{16}\.(?:compute|pixel|vertex|mesh)"
                     r"\.(?:dxil|views|interface|cbvs|srvs|tsrvs|tuavs)")
 OD = "shader-replace/nvidia-od/191ecaed66eea3b1.compute.dxil"
-ZIP = "cider-win64.zip"
+ZIP = re.compile(r"cider-\d+\.\d+\.\d+(?:-(?:beta|rc)\.\d+)?\.zip")
 SETUP = "Cider-Setup.exe"
 OPTIONAL = "cider-linux-x86_64.tar.gz"
+
+def zip_name(version):
+    name = "cider-" + version + ".zip"
+    require(ZIP.fullmatch(name), "unexpected version " + version)
+    return name
 
 def prologue_samples(rows):
     return [row for row in rows if row["event"] == "sample" and
@@ -125,8 +130,8 @@ def prep_summary(text):
     done, total, hits, translated, pipelines, skipped = map(int, match)
     require(done > 0 and hits + translated > 0 and done + skipped == total and pipelines, "empty preparation")
 
-def sums(dist, release):
-    names = {ZIP}
+def sums(dist, release, archive):
+    names = {archive}
     for name in (SETUP, OPTIONAL):
         if (dist / name).exists():
             names.add(name)
@@ -149,8 +154,8 @@ def build_id(data):
     return marker
 
 def inspect_package(path, revision, version, release=False):
-    require(path.name == ZIP, "expected " + ZIP)
-    sums(path.parent, release)
+    require(path.name == zip_name(version), "expected " + zip_name(version))
+    sums(path.parent, release, path.name)
     with zipfile.ZipFile(path) as z:
         ids = {build_id(z.read(name)) for name in TOOLS}
     require(len(ids) == 1, "mixed build IDs")

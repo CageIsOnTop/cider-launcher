@@ -40,9 +40,13 @@ pub(crate) fn installed_build_id(path: &Path) -> Option<String> {
 const RELEASE_HOST: &str = "git.gtahub.st";
 const RELEASE_API: &str = "https://git.gtahub.st/api/v1/repos/skuza/vodka/releases";
 const RELEASE_PAGE: &str = "https://git.gtahub.st/skuza/vodka/releases";
-pub const ASSET_NAME: &str = "cider-win64.zip";
 pub const CHECKSUMS_NAME: &str = "SHA256SUMS.txt";
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// The Windows ZIP of a release, such as `cider-0.0.1.zip`.
+fn asset_name(version: &str) -> String {
+    format!("cider-{version}.zip")
+}
 
 const MAX_RELEASE_ZIP: u64 = 256 * 1024 * 1024;
 const MAX_RELEASE_MEMBER: u64 = 128 * 1024 * 1024;
@@ -257,7 +261,7 @@ fn mirror_attachment(url: &Url) -> Option<(&str, &str)> {
     }
     (!id.is_empty()
         && id.bytes().all(|b| b.is_ascii_digit())
-        && matches!(name, CHECKSUMS_NAME | ASSET_NAME))
+        && (name == CHECKSUMS_NAME || name == asset_name(&tag[1..])))
     .then_some((tag, name))
 }
 
@@ -370,10 +374,11 @@ fn download_verified_zip(
     info: &UpdateInfo,
     dir: &Path,
 ) -> Result<NamedTempFile> {
+    let asset_name = asset_name(&info.latest_version);
     let asset_url = info
         .asset_url
         .as_deref()
-        .context("Release is missing cider-win64.zip")?;
+        .context("Release is missing the Cider ZIP")?;
     ensure!(
         allowed_update_url(asset_url),
         "Refusing download from an unknown host"
@@ -403,8 +408,8 @@ fn download_verified_zip(
         sums_resp.status()
     );
     let sums_text = history::response_text(sums_resp, 64 * 1024).context("Reading SHA256SUMS.txt")?;
-    let expected_hash = parse_checksum(&sums_text, ASSET_NAME)
-        .with_context(|| format!("SHA256SUMS.txt did not contain a SHA-256 entry for {ASSET_NAME}"))?;
+    let expected_hash = parse_checksum(&sums_text, &asset_name)
+        .with_context(|| format!("SHA256SUMS.txt did not contain a SHA-256 entry for {asset_name}"))?;
 
     emit_progress(
         app,
@@ -414,7 +419,7 @@ fn download_verified_zip(
         info.asset_size,
     );
     let mut response = retry_interrupted_get(|| client.get(asset_url).send())
-        .context("Downloading cider-win64.zip")?;
+        .with_context(|| format!("Downloading {asset_name}"))?;
     ensure!(
         response.status().is_success(),
         "Update download returned HTTP {}",
@@ -475,15 +480,15 @@ fn download_verified_zip(
         downloaded,
         total,
     );
-    verify_checksum(hasher, &expected_hash)?;
+    verify_checksum(hasher, &asset_name, &expected_hash)?;
     Ok(temp)
 }
 
-fn verify_checksum(hasher: Sha256, expected_hash: &str) -> Result<()> {
+fn verify_checksum(hasher: Sha256, asset_name: &str, expected_hash: &str) -> Result<()> {
     let actual_hash = format!("{:x}", hasher.finalize());
     ensure!(
         actual_hash.eq_ignore_ascii_case(expected_hash),
-        "The download of {ASSET_NAME} is not the right file (SHA-256). Expected {expected_hash}, received {actual_hash}"
+        "The download of {asset_name} is not the right file (SHA-256). Expected {expected_hash}, received {actual_hash}"
     );
     Ok(())
 }
@@ -1260,11 +1265,12 @@ mod tests {
     #[test]
     fn parses_sha256sums_lines() {
         let hash = "6d8e088e9e26c112fccf49f4655b974637f537947412da59fe8942ec71a720ae";
-        let text = format!("# release sums\n{hash}  cider-win64.zip\n");
-        assert_eq!(parse_checksum(&text, ASSET_NAME).as_deref(), Some(hash));
-        let star = format!("{} *dist/cider-win64.zip\n", hash.to_uppercase());
-        assert_eq!(parse_checksum(&star, ASSET_NAME).as_deref(), Some(hash));
-        assert_eq!(parse_checksum("badhash  cider-win64.zip", ASSET_NAME), None);
+        let text = format!("# release sums\n{hash}  cider-0.5.0.zip\n");
+        assert_eq!(parse_checksum(&text, &asset_name("0.5.0")).as_deref(), Some(hash));
+        assert_eq!(parse_checksum(&text, &asset_name("0.5.1")), None);
+        let star = format!("{} *dist/cider-0.5.0.zip\n", hash.to_uppercase());
+        assert_eq!(parse_checksum(&star, &asset_name("0.5.0")).as_deref(), Some(hash));
+        assert_eq!(parse_checksum("badhash  cider-0.5.0.zip", &asset_name("0.5.0")), None);
     }
 
     #[test]
@@ -1582,7 +1588,7 @@ mod tests {
     fn forgejo_redirects_only_to_the_requested_release_attachment() {
         for (tag, id, name) in [
             ("v0.7.7", "16108", CHECKSUMS_NAME),
-            ("v0.7.7", "16105", ASSET_NAME),
+            ("v0.7.7", "16105", "cider-0.7.7.zip"),
             ("v0.7.6", "14986", CHECKSUMS_NAME),
         ] {
             let original = url(&format!(
@@ -1601,15 +1607,17 @@ mod tests {
     #[test]
     fn mirror_prerelease_redirects_require_exact_packager_tags() {
         for tag in ["v1.2.3-beta.2", "v1.2.3-rc.10"] {
-            let original = url(&format!("{}/download/{tag}/{ASSET_NAME}", RELEASE_PAGE));
-            let next = url(&format!("https://lucia.st/git/skuza/vodka/{tag}/1/{ASSET_NAME}"));
+            let name = asset_name(&tag[1..]);
+            let original = url(&format!("{}/download/{tag}/{name}", RELEASE_PAGE));
+            let next = url(&format!("https://lucia.st/git/skuza/vodka/{tag}/1/{name}"));
             assert!(allowed_redirect(&[original], &next));
         }
         for tag in [
             "1.2.3-beta.1", "v1.2.3-alpha.1", "v1.2.3-beta", "v1.2.3-rc.",
             "v1.2.3-rc.1.2", "v1.2.3-beta.1+meta", "v1.2.3-rc.-1",
         ] {
-            let next = url(&format!("https://lucia.st/git/skuza/vodka/{tag}/1/{ASSET_NAME}"));
+            let name = asset_name(tag.trim_start_matches('v'));
+            let next = url(&format!("https://lucia.st/git/skuza/vodka/{tag}/1/{name}"));
             assert!(!allowed_response_url(&next), "{tag}");
         }
     }
@@ -1630,6 +1638,8 @@ mod tests {
             "https://lucia.st/git/skuza/vodka/v0.7.7//SHA256SUMS.txt",
             "https://lucia.st/git/skuza/vodka/v0.7.7/16108/SHA256SUMS.txt/extra",
             "https://lucia.st/git/skuza/vodka/v0.7.7/16108/SHA256SUMS.txt?other",
+            "https://lucia.st/git/skuza/vodka/v0.7.7/16105/cider-0.7.6.zip",
+            "https://lucia.st/git/skuza/vodka/v0.7.7/16105/cider-win64.zip",
         ] {
             let next = url(target);
             assert!(!allowed_redirect(&previous, &next), "{target}");
@@ -1637,7 +1647,7 @@ mod tests {
         }
         for target in [
             "https://lucia.st/git/skuza/vodka/v0.7.6/14986/SHA256SUMS.txt",
-            "https://lucia.st/git/skuza/vodka/v0.7.7/16105/cider-win64.zip",
+            "https://lucia.st/git/skuza/vodka/v0.7.7/16105/cider-0.7.7.zip",
             "https://github.com/skuza-oss/vodka/releases/download/v0.7.7/SHA256SUMS.txt",
         ] {
             assert!(!allowed_redirect(&previous, &url(target)), "{target}");
@@ -1668,11 +1678,12 @@ mod tests {
         assert!(info.checksums_url.as_deref().is_some_and(allowed_update_url));
         println!("mirror latest v{} {:?}", info.latest_version, info.asset_url);
 
+        let name = asset_name(&info.latest_version);
         let client = http_client(Duration::from_secs(20)).unwrap();
         let sums = client.get(info.checksums_url.unwrap()).send().unwrap();
         assert!(sums.status().is_success());
         let text = history::response_text(sums, 64 * 1024).unwrap();
-        assert!(parse_checksum(&text, ASSET_NAME).is_some());
+        assert!(parse_checksum(&text, &name).is_some());
         let zip = client.head(info.asset_url.unwrap()).send().unwrap();
         assert!(zip.status().is_success());
         assert!(allowed_response_url(zip.url()));

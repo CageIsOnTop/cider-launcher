@@ -19,7 +19,7 @@ Settings for the engine still start with `LARP_`, after the project it comes fro
 
 You need your own copy of the game's files. Cider does not include or download the game.
 
-1. Download `cider-win64.zip` from [Releases](https://github.com/CageIsOnTop/cider-launcher/releases). If there is none yet, [build Cider yourself](#build-from-source).
+1. Download the ZIP named after the version, such as `cider-0.0.1.zip`, from [Releases](https://github.com/CageIsOnTop/cider-launcher/releases). If there is none yet, [build Cider yourself](#build-from-source).
 2. Extract the whole ZIP to a new folder that you can write to, such as `C:\Games\Cider`. Keep it apart from the game's folder, and do not extract it over a VODKA installation.
 3. Open `cider-launcher.exe` and choose your game folder under **Settings → Launcher → Folders**.
 4. Wait while the launcher downloads the parts your graphics card needs, such as DLSS. They come from their publishers and are not in the ZIP.
@@ -28,7 +28,7 @@ You need your own copy of the game's files. Cider does not include or download t
 The programs are not signed, so Windows may say that the publisher is unknown. To check that your download is intact, compare it with `SHA256SUMS.txt` from the same release:
 
 ```powershell
-Get-FileHash .\cider-win64.zip
+Get-FileHash .\cider-*.zip
 ```
 
 You can also [build Cider yourself](#build-from-source) from the same source. The build ID in the launcher's diagnostics starts with the commit the programs were built from.
@@ -415,7 +415,7 @@ $env:DXC = 'C:\Tools\dxc\bin\x64\dxc.exe'
 powershell -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -SkipInstaller
 ```
 
-The result is `dist\cider-win64.zip`. The first build downloads its Rust and Node.js packages, needs about 10 GB of free space and takes 15 to 20 minutes on a six-core processor. Leave out `-SkipInstaller` to make `Cider-Setup.exe` as well, which needs [NSIS](https://nsis.sourceforge.io/Download).
+The result is `dist\cider-<version>.zip`, such as `dist\cider-0.0.1.zip`. The first build downloads its Rust and Node.js packages, needs about 10 GB of free space and takes 15 to 20 minutes on a six-core processor. Leave out `-SkipInstaller` to make `Cider-Setup.exe` as well, which needs [NSIS](https://nsis.sourceforge.io/Download).
 
 To run the checks:
 

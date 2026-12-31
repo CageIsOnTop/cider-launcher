@@ -46,11 +46,11 @@ class Collector(Offline):
 
     def collect_resume(self, lock, scale):
         dist = self.root / "dist"
-        archive = distribution(dist)
+        version = tomllib.loads((REPO / "apps/larp/Cargo.toml").read_text("utf-8"))["package"]["version"]
+        archive = distribution(dist, version)
         for name in ("README.md", "CHANGELOG.md", "LICENSE"):
             shutil.copyfile(REPO / name, dist / "cider-win64" / name)
-        pack(dist)
-        version = tomllib.loads((REPO / "apps/larp/Cargo.toml").read_text("utf-8"))["package"]["version"]
+        pack(dist, version)
         candidate = inspect_package(archive, f.REV, version, True)
         base = f.package(self.root / "base", "b")
         root = self.root / "private"
@@ -182,7 +182,7 @@ class Collector(Offline):
             self.assertEqual(resume(), 0, proof.read(out)["checks"][-1])
             self.assertEqual(proof.read(out)["verdict"], "PASS")
             self.assertEqual(len(calls), 15)
-            (root / ZIP).write_bytes(b"stale")
+            (root / zip_name(version)).write_bytes(b"stale")
             with self.assertRaisesRegex(ValueError, "artifact changed"):
                 resume()
             self.assertFalse(out.exists(), "failed resume left a stale PASS")

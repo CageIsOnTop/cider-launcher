@@ -683,7 +683,7 @@ export default {
   "For the next few starts, Cider notes a little more about crashes for your report. Turn it off in Settings → Advanced if you like.": "Les prochains lancements enregistrent des détails de plantage légers pour un rapport. Vous pouvez désactiver cela dans Paramètres → Avancé.",
   "Save extra details in launcher.log after a GPU crash. May reduce performance.": "Enregistre plus de détails dans launcher.log en cas de plantage du GPU. Peut réduire les performances.",
   "Your processor is too old for this version of Cider (it needs x86-64-v3). Missing: {0}.": "Cette version nécessite un processeur x86-64-v3. Fonctions indisponibles : {0}.",
-  "Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder.": "Le dossier shader-replace est introuvable à côté de cider.exe. Extrayez toute l’archive cider-win64.zip, y compris shader-replace, dans un seul dossier.",
+  "Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder.": "Le dossier shader-replace est introuvable à côté de cider.exe. Extrayez toute l’archive ZIP de Cider, y compris shader-replace, dans un seul dossier.",
   "The launcher is still busy with something else": "Une autre opération est en cours dans le lanceur",
   "Saves can be imported once the current task is done.": "Arrêtez l’opération en cours avant d’importer des sauvegardes.",
   "Choose a save folder separate from the current Cider saves.": "Choisissez un dossier de sauvegardes distinct de celui qu’utilise actuellement Cider.",

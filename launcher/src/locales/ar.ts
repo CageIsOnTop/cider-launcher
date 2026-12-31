@@ -688,7 +688,7 @@ export default {
   "Your processor is too old for this version of Cider (it needs x86-64-v3). Missing: {0}.": "يتطلب هذا الإصدار معالجًا يدعم x86-64-v3. الميزات غير المتاحة: {0}.",
   "There is no shader cache yet. Prepare the shaders first.": "مجلد ذاكرة التخزين المؤقت غير موجود بعد. حضّر المظللات أولًا.",
   "The driver's shader heap is raised for cider.exe (fewer 0x887A0005 device resets).": "زاد برنامج التشغيل الذاكرة المخصصة للمظللات في cider.exe للحد من عمليات إعادة ضبط الجهاز بسبب الخطأ 0x887A0005.",
-  "Missing shader-replace folder next to cider.exe. Extract the full cider-win64.zip archive (including shader-replace) into one folder.": "مجلد shader-replace غير موجود بجوار cider.exe. فك ضغط أرشيف cider-win64.zip بالكامل، بما فيه مجلد shader-replace، في مجلد واحد.",
+  "Missing shader-replace folder next to cider.exe. Extract the full Cider ZIP archive (including shader-replace) into one folder.": "مجلد shader-replace غير موجود بجوار cider.exe. فك ضغط أرشيف ZIP الخاص بـ Cider بالكامل، بما فيه مجلد shader-replace، في مجلد واحد.",
   "Downloading official archive": "جارٍ تنزيل الأرشيف الرسمي",
   "Verifying SHA-256 checksum…": "جارٍ التحقق من قيمة SHA-256…",
   "Verifying archive files": "جارٍ التحقق من ملفات الأرشيف",

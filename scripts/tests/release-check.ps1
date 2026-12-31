@@ -11,16 +11,17 @@ CASES = {x["id"]: x for x in proof.read(Path(f.__file__).with_name("cases.json")
 ID = "aaaaaaaaaaaa-20261216112233"
 SHADOW = "191ecaed66eea3b1.compute.dxil"
 
-def pack(dist):
+def pack(dist, version="0.7.8"):
     root = dist / "cider-win64"
-    with zipfile.ZipFile(dist / ZIP, "w") as archive:
+    name = zip_name(version)
+    with zipfile.ZipFile(dist / name, "w") as archive:
         for file in proof.tree(root):
             archive.write(file, file.relative_to(root).as_posix())
     (dist / "SHA256SUMS.txt").write_text("".join(
-        f"{proof.sha(dist / name)}  {name}\n" for name in (ZIP, SETUP)), "ascii")
-    return dist / ZIP
+        f"{proof.sha(dist / item)}  {item}\n" for item in (name, SETUP)), "ascii")
+    return dist / name
 
-def distribution(dist):
+def distribution(dist, version="0.7.8"):
     root = dist / "cider-win64"
     dist.mkdir()
     f.package(root)
@@ -34,7 +35,7 @@ def distribution(dist):
         path = root / "shader-replace" / name
         path.rename(path.with_name(SHADOW))
     (dist / SETUP).write_bytes(b"mock")
-    return pack(dist)
+    return pack(dist, version)
 
 class Offline(unittest.TestCase):
     def setUp(self):
@@ -232,6 +233,9 @@ class Release(Offline):
         def inspect():
             return inspect_package(path, f.REV, "0.7.8", True)
         original = inspect()
+        for name in ("cider-win64.zip", "cider-0.7.9.zip"):
+            with self.assertRaisesRegex(ValueError, "expected cider-0.7.8.zip"):
+                inspect_package(path.with_name(name), f.REV, "0.7.8", True)
         folder = dist / "cider-win64"
         sumsfile = dist / "SHA256SUMS.txt"
         correct = sumsfile.read_bytes()
